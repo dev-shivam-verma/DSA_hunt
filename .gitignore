@@ -1,0 +1,20 @@
+# Compiled C++ binaries and objects
+a.out
+*.out
+*.exe
+*.o
+*.obj
+*.bin
+
+# Local CP test / scratch files
+input.txt
+output.txt
+error.txt
+*.in
+*.ans
+stress/
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
