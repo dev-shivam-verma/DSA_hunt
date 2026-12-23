@@ -86,3 +86,4 @@
 | 2026-12-22 | CF | 2304B *(title TBD)* | - | reverse simulation, math *(TBD)* | 0 | Work backwards from end (`S`: `2x+1`, `L`: `x+1`); guard `ll` overflow past ~62 `S` ops | `codeforces/2304B.cpp` |
 | 2026-12-23 | CF | 2304C *(title TBD)* | - | constructive algorithms, greedy, math | 2 | Full shifts by `n` keep spread `n-1`; add `r = (s - n(n+1)/2) % n` to top `r` elements for spread `n` | `codeforces/2304C.cpp` |
 | 2026-12-23 | CF | 2304D Ooowl | - | greedy, strings | 1 | 2x2 rightmost keep/replace for `(l, w)`; collapse prefix to `o + min(rem_k, not_o)` with `total_o > 0` | `codeforces/2304D.cpp` |
+| 2026-12-23 | CF | 2304A *(title TBD)* | - | greedy, math | 1 | Min duels per knight: `1` at edges, `2` in middle → `max(a_i - d_i)` (`M-1` if edge equals `M`, else `M-2`) | `codeforces/2304A.cpp` |
