@@ -18,6 +18,7 @@
 ## Cold Re-solve Queue
 | Added | Re-solve On | Platform | Problem | Rating | Missed Trick | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-23 | 2026-12-29 | CF | 2304C *(title TBD)* | - | Full shifts by `n` keep spread `n-1`; add `r = (s - n(n+1)/2) % n` to top `r` elements for spread `n` | Pending |
 
 ## Solve Log
 | Date | Platform | Problem | Rating | Topic | Hints Used | Key Takeaway / Missed Trick | File |
@@ -83,3 +84,4 @@
 | 2026-12-15 | CSES | 1638 Grid Paths | - | dp | - | Imported from local archive | `cses/dp/1638-grid-paths.cpp` |
 | 2026-12-19 | CSES | 1746 Array Description | - | dp | - | Imported from local archive | `cses/dp/1746-array-description.cpp` |
 | 2026-12-22 | CF | 2304B *(title TBD)* | - | reverse simulation, math *(TBD)* | 0 | Work backwards from end (`S`: `2x+1`, `L`: `x+1`); guard `ll` overflow past ~62 `S` ops | `codeforces/2304B.cpp` |
+| 2026-12-23 | CF | 2304C *(title TBD)* | - | constructive algorithms, greedy, math | 2 | Full shifts by `n` keep spread `n-1`; add `r = (s - n(n+1)/2) % n` to top `r` elements for spread `n` | `codeforces/2304C.cpp` |
