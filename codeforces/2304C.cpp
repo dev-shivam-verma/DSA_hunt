@@ -25,9 +25,6 @@ void solve() {
         return;
     }
 
-    vi arr(n);
-    for (int i = 0; i < n; i++) arr[i] = i + 1;
-
     int diff = s - sum; 
     int q = diff/n, r = diff % n;
 
