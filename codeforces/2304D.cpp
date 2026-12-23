@@ -22,17 +22,13 @@ void solve() {
     int max_ans = 0; 
     for (int i = 1; i <= 2; i++) {
         for (int j = 1; j <= 2; j++ ) {
-            int ans = 0; 
             int _k = k;
             int idx = n - 1;
 
             // for l 
-            if (i == 1) {
-                while (idx >= 0 && s[idx] != 'l') idx--;
-                idx--;
-            } else {
+            if (i == 1) while (idx >= 0 && s[idx] != 'l') idx--;
+            else {
                 if (_k > 0) {
-                    idx--;
                     _k--; 
                 } else {
                     idx = -1;
@@ -40,14 +36,12 @@ void solve() {
             }
 
             if (idx < 0) continue;
+            idx--;
 
             // for w 
-            if (j == 1) {
-                while (idx >= 0 && s[idx] != 'w') idx--;
-                idx--;
-            } else {
+            if (j == 1) while (idx >= 0 && s[idx] != 'w') idx--;
+            else {
                 if (_k > 0) {
-                    idx--;
                     _k--; 
                 } else {
                     idx = -1;
@@ -55,6 +49,7 @@ void solve() {
             }
 
             if (idx < 0) continue; 
+            idx--;
 
 
             // for o's 
@@ -70,13 +65,11 @@ void solve() {
             }
 
             int total_o = o; 
-            total_o += _k >= not_o? not_o: _k;
+            total_o += min(_k, not_o);
 
 
             if (total_o > 0) {
-                ans = 2 + total_o;
-
-                max_ans = max(max_ans, ans);
+                max_ans = max(max_ans, 2 + total_o);
             }
         }
     }
