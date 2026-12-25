@@ -1,58 +1,55 @@
-    #include <bits/stdc++.h>
-    using namespace std;
-    using ll = long long;
-    using vl = vector<long long>;
-    using vi = vector<int>;
+#include <bits/stdc++.h>
+using namespace std;
 
-    void solve() {
-        int n,k;
-        cin>>n>>k;
-        vi a(n);
+// ---------- Type Aliases ----------
+using ll = long long;
+using ull = unsigned long long;
+using vi = vector<int>;
+using vll = vector<ll>;
 
-        ll sum = 0; 
-        for (int i = 0; i < n; i++) {
-            cin>>a[i];
-            sum += a[i];
-        }
-        sort(a.begin(), a.end());
+// ---------- Constants ----------
+const int MOD = 1e9 + 7;
+const int INF = 1e9;
+const ll LINF = 1e18;
 
-        vl pre(n/2, 0), post(n, 0);
-        pre[0] = a[0] + a[1];
-        post[0] = a[n - 1];
-        post[1] = post[0] + a[n - 2];
-        int idx = 1; 
+// ---------- Solve Function ----------
+void solve() {
+    int n, k;
+    cin>>n>>k;
 
-        for (int i = 2; i < n; i++) {
-            post[i] = post[i - 1] + a[n - i - 1];
-            
-            if (i % 2 == 0) {
-                pre[idx] = pre[idx - 1] + a[i];
-            } else {
-                pre[idx] += a[i];
-                idx++;
-            }
-        }
+    vll arr(n);
 
-
-        int maxSum = 0;
-        for (int i = 0; i <= k; i++) {
-            int _sum = sum;
-            if (i > 0) _sum -= pre[i - 1];
-            if (i < k) _sum -= post[k - i - 1];
-
-            maxSum = max(maxSum, _sum);
-        }
-
-        cout<<maxSum<<"\n";
+    for (int i = 0; i < n; i++) {
+        cin>>arr[i];
     }
 
-    int main() {
-        ios::sync_with_stdio(false);
-        cin.tie(nullptr);
+    sort(arr.begin(), arr.end());
+    for (int i = 1; i < n; i++) arr[i] += arr[i - 1];
 
-        int t;
-        cin >> t;
-        while (t--) solve();
+    int i = 0, j = n - 1 - k;
+    ll ans = arr[j];
 
-        return 0;
+    i += 2; j++;
+    
+    while(k--) {
+        ans = max(ans, arr[j] - arr[i - 1]);
+        i += 2; 
+        j++;
     }
+    cout<<ans<<"\n";
+}
+
+// ---------- Main Function ----------
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t = 1;
+    cin >> t;
+
+    while (t--) {
+        solve();
+    }
+
+    return 0;
+}
